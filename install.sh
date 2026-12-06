@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Restore this repo onto a machine.
 #
-#   ./install.sh            copy home configs into $HOME (existing files are
-#                           first moved to ~/.dotfiles-backup-<timestamp>/)
-#   ./install.sh --system   copy system/ into / (needs sudo)
-#   ./install.sh --dry-run  show what would happen, change nothing
+#   ./install.sh               copy home configs into $HOME (existing files are
+#                              first moved to ~/.dotfiles-backup-<timestamp>/)
+#   ./install.sh --system      copy system/ into / (needs sudo)
+#   ./install.sh --system --with-fstab
+#                              also restore /etc/fstab (only on the same disks!)
+#   ./install.sh --dry-run     show what would happen, change nothing
 set -euo pipefail
 
 REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
@@ -13,9 +15,11 @@ source "$REPO_DIR/lib/entries.sh"
 
 MODE="home"
 DRY_RUN=0
+WITH_FSTAB=0
 for arg in "$@"; do
   case "$arg" in
     --system) MODE="system" ;;
+    --with-fstab) WITH_FSTAB=1 ;;
     --dry-run) DRY_RUN=1 ;;
     -h|--help)
       sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'
@@ -32,15 +36,24 @@ if [[ "$MODE" == "system" ]]; then
   for rel in "${SYSTEM_ENTRIES[@]}"; do
     src="$REPO_DIR/system/$rel"
     [[ -f "$src" ]] || continue
+
+    if [[ "$rel" == "etc/fstab" && $WITH_FSTAB -eq 0 ]]; then
+      echo "skipped /etc/fstab (old disk UUIDs; use --with-fstab only on the same disks)"
+      continue
+    fi
+
     if (( DRY_RUN )); then
       echo "would install /$rel"
     else
+      if [[ -e "/$rel" ]]; then
+        sudo cp -a "/$rel" "/$rel.dotfiles-backup"
+      fi
       sudo install -Dm644 "$src" "/$rel"
       echo "installed /$rel"
     fi
   done
   echo
-  echo "Done. Review /etc/fstab and /etc/default/grub before rebooting on different hardware."
+  echo "Next: review /etc/default/grub, then run mkinitcpio -P and grub-mkconfig if you use GRUB."
   exit 0
 fi
 
