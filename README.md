@@ -34,6 +34,14 @@ cd ~/dotfiles
 
 ### 2. Install packages
 
+Arch ships multilib disabled, but the list contains `steam` and
+`lib32-nvidia-utils`, so enable it first:
+
+```bash
+sudo sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf
+sudo pacman -Syu
+```
+
 `pkglist.txt` contains repo **and** AUR packages, so bootstrap `yay` first and
 then install everything with it.
 
@@ -93,6 +101,13 @@ sudo reboot
 
 Pick **Hyprland** (or Plasma) in SDDM. NVIDIA modules and
 `nvidia_drm.modeset=1` come from `mkinitcpio.conf` / `default/grub`.
+
+If your new username is not `beetle`, replace the hardcoded home path in the few
+files that use it before running `install.sh`:
+
+```bash
+grep -rl /home/beetle ~/dotfiles/home | xargs sed -i "s|/home/beetle|$HOME|g"
+```
 
 ### Restore only one piece
 
