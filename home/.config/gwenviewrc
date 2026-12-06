@@ -1,0 +1,18 @@
+[General]
+LastTargetDir[$e]=file:$HOME/Pictures/Wallpaper
+LastUsedVersion=210800
+SideBarPage=operations
+
+[MainWindow]
+MenuBar=Disabled
+
+[Recent Files]
+File1[$e]=$HOME/Downloads/4f8b1792015015c28d584b422b3a0e05.jpg
+File2[$e]=$HOME/Downloads/Luminous Lily Pond Bridge at Night.png
+Name1[$e]=4f8b1792015015c28d584b422b3a0e05.jpg
+Name2[$e]=Luminous Lily Pond Bridge at Night.png
+
+[SideBar]
+InformationSplitterSizes=220,255
+IsVisible ViewMode=true
+SideBarSplitterSizes=210,1311

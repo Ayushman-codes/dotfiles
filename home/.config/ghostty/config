@@ -1,0 +1,5 @@
+# Set opacity between 0.0 (completely transparent) and 1.0 (opaque)
+background-opacity = 0.85
+
+# Enable background blur (supported natively on macOS and KDE/Wayland compositors with blur)
+background-blur-radius = 20

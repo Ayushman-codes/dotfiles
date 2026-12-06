@@ -1,0 +1,12 @@
+bluetooth.service
+cronie.service
+getty@.service
+NetworkManager-dispatcher.service
+NetworkManager.service
+NetworkManager-wait-online.service
+paccache.timer
+power-profiles-daemon.service
+reflector.timer
+remote-fs.target
+sddm.service
+systemd-userdbd.socket

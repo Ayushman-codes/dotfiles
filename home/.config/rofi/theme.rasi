@@ -1,0 +1,46 @@
+@import "colors.rasi"
+
+* {
+  font: "JetBrainsMono Nerd Font 12";
+  background-color: transparent;
+  text-color: @text;
+}
+
+window {
+  location: center;
+  anchor: center;
+  width: 600px;
+  border: 2px;
+  border-color: @accent;
+  border-radius: 16px;
+  background-color: @base-a;
+}
+
+mainbox {
+  padding: 14px;
+  spacing: 12px;
+  children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+  padding: 10px 14px;
+  spacing: 10px;
+  border-radius: 12px;
+  background-color: @surface0;
+  children: [ "prompt", "entry" ];
+}
+prompt { text-color: @accent; }
+entry { placeholder: "Search..."; placeholder-color: @overlay1; }
+
+listview {
+  lines: 8;
+  columns: 1;
+  fixed-height: true;
+  scrollbar: false;
+  spacing: 4px;
+}
+
+element { padding: 8px 12px; spacing: 10px; border-radius: 10px; }
+element selected.normal { background-color: @accent; text-color: @crust; }
+element-icon { size: 24px; }
+element-text { vertical-align: 0.5; }

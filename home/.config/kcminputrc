@@ -1,0 +1,6 @@
+[Libinput][10248][514][ASUF1204:00 2808:0202 Mouse]
+PointerAcceleration=-0.400
+PointerAccelerationProfile=1
+
+[Mouse]
+cursorTheme=FossaCursors

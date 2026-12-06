@@ -1,0 +1,13 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+background_opacity = 0.83
+corner_radius_scale = 0.8
+density = "comfortable"
+expandable_folders = true
+hidden_last = true
+show_backups = false
+show_hidden = true
+show_type_caption = true
+sort_by = "type"

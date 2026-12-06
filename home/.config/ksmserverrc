@@ -1,0 +1,8 @@
+[Session: saved at previous logout]
+clientId1=10165119c3127000179594354700000006890000
+count=1
+discardCommand1[$e]=
+program1=zen
+restartCommand1=/opt/zen-browser-bin/zen,--sm-client-id,10165119c3127000179594354700000006890000
+restartStyleHint1=0
+userId1=beetle

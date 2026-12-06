@@ -1,0 +1,119 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 8,
+    "reload_style_on_change": true,      // edit style.css and the bar updates by itself
+
+    "modules-left": ["custom/arch", "hyprland/workspaces", "hyprland/window"],
+    "modules-center": ["clock"],
+    "modules-right": [
+       "tray", "pulseaudio", "backlight", "network", "bluetooth", "cpu", "memory",
+       "battery", "power-profiles-daemon", "custom/notification", "custom/power"
+    ],
+
+    "custom/arch": {
+       "format": "\uf303",
+       "tooltip": false,
+       "on-click": "rofi -show drun"
+    },
+
+    "hyprland/workspaces": {
+       "format": "{id}",
+       "on-click": "activate",
+       "sort-by-number": true,
+       "persistent-workspaces": { "*": 5 }
+    },
+
+    "hyprland/window": {
+       "format": "{title}",
+       "max-length": 42,
+       "separate-outputs": true
+    },
+
+    "clock": {
+       "format": "\uf017 {:%a %d %b    %H:%M}",
+       "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>"
+    },
+
+    "tray": { "icon-size": 16, "spacing": 8 },
+
+    "pulseaudio": {
+      "format": "{icon} {volume}%",
+      "format-muted": "\uf026 muted",
+      "format-icons": { "default": ["\uf027", "\uf028"] },
+      "scroll-step": 5,
+      "on-click": "pavucontrol",
+
+      "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "backlight": {
+       "format": "{icon} {percent}%",
+       "format-icons": ["\uf0eb", "\uf185"]
+    },
+
+    "network": {
+       "format-wifi": "\uf1eb {essid}",
+       "format-ethernet": "\uf0e8 {ifname}",
+       "format-disconnected": "\uf071 offline",
+       "tooltip-format": "{ifname} {ipaddr}/{cidr}\n{signalStrength}% signal",
+       "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+       "format": "\uf293",
+       "format-connected": "\uf293 {num_connections}",
+       "format-disabled": "\uf294",
+       "tooltip-format": "{controller_alias}\t{controller_address}",
+       "on-click": "blueman-manager"
+    },
+
+    "cpu":    { "format": "\uf2db {usage}%", "interval": 2 },
+    "memory": { "format": "\uf120 {percentage}%", "interval": 5 },
+
+    "battery": {
+       "states": { "warning": 30, "critical": 15 },
+       "format": "{icon} {capacity}%",
+       "format-charging": "\uf0e7 {capacity}%",
+       "format-plugged": "\uf1e6 {capacity}%",
+       "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    "power-profiles-daemon": {
+       "format": "{icon}",
+       "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+       "tooltip": true,
+       "format-icons": {
+         "default": "\uf24e",
+         "performance": "\uf0e7",
+         "balanced": "\uf24e",
+         "power-saver": "\uf06c"
+       }
+     },
+
+     "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+           "notification": "\uf0f3",
+           "none": "\uf0f3",
+           "dnd-notification": "\uf1f6",
+           "dnd-none": "\uf1f6"
+        },
+        "return-type": "json",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+     },
+
+     "custom/power": {
+       "format": "\uf011",
+       "tooltip": false,
+       "on-click": "~/.config/rofi/scripts/powermenu.sh"
+     }
+ }

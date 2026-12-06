@@ -1,0 +1,16 @@
+android-studio
+bibata-cursor-theme
+catppuccin-cursors-mocha
+catppuccin-gtk-theme-mocha
+catppuccin-sddm-theme-macchiato
+catppuccin-sddm-theme-mocha
+kvantum-theme-catppuccin-git
+luciole-git
+mpvpaper-debug
+playit-bin
+sklauncher-bin
+visual-studio-code-bin
+wlogout-git
+yay
+yay-debug
+zen-browser-bin

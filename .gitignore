@@ -1,0 +1,20 @@
+# Safety net: never commit credentials or volatile data, even if added by mistake.
+**/.git/
+**/Cache/
+**/cache/
+**/logs/
+**/*.log
+**/service.json
+**/logins.json
+**/places.sqlite*
+**/cookies.sqlite*
+**/key4.db
+**/cert9.db
+**/*token*
+**/*secret*
+**/*.key
+**/.env
+.cache/
+.local/share/Trash/
+.config/opencode/service.json
+system/etc/playit/

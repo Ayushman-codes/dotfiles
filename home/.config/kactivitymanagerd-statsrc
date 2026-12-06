@@ -1,0 +1,5 @@
+[Favorites-org.kde.plasma.kickoff.favorites.instance-3-28382279-a7ad-46cd-bff5-db9bef98fe6d]
+ordering=preferred://browser,applications:systemsettings.desktop,applications:dev.noctalia.luciole.desktop
+
+[Favorites-org.kde.plasma.kickoff.favorites.instance-3-global]
+ordering=preferred://browser,applications:systemsettings.desktop,applications:dev.noctalia.luciole.desktop

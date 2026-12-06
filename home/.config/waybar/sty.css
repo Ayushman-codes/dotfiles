@@ -1,0 +1,145 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", FontAwesome, Roboto, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+window#waybar {
+    background-color: rgba(26, 27, 38, 0.88);
+    border: 2px solid #33ccff;
+    border-radius: 4px;
+    color: #c0caf5;
+    transition-property: background-color;
+    transition-duration: 0.3s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* Workspaces */
+#workspaces {
+    margin-left: 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 2px;
+    background-color: transparent;
+    color: #a9b1d6;
+    border-radius: 3px;
+    border: none;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+#workspaces button:hover {
+    background-color: rgba(51, 204, 255, 0.15);
+    color: #ffffff;
+}
+
+#workspaces button.active {
+    background: linear-gradient(45deg, #33ccff, #00ff99);
+    color: #1a1b26;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background-color: #f7768e;
+    color: #1a1b26;
+}
+
+/* Active Window Title */
+#window {
+    margin-left: 8px;
+    color: #7aa2f7;
+}
+
+window#waybar.empty #window {
+    background-color: transparent;
+}
+
+/* Common Module Styling */
+#clock,
+#battery,
+#backlight,
+#network,
+#pulseaudio,
+#tray {
+    padding: 0 12px;
+    margin: 3px 2px;
+    background-color: rgba(41, 46, 66, 0.7);
+    border-radius: 3px;
+    color: #c0caf5;
+}
+
+/* Individual Module Accents */
+#clock {
+    color: #00ff99;
+    background-color: rgba(41, 46, 66, 0.85);
+}
+
+#pulseaudio {
+    color: #e0af68;
+}
+
+#pulseaudio.muted {
+    color: #565f89;
+}
+
+#pulseaudio:hover {
+    background-color: rgba(224, 175, 104, 0.2);
+}
+
+#backlight {
+    color: #bb9af7;
+}
+
+#network {
+    color: #7dcfff;
+}
+
+#network.disconnected {
+    background-color: #f7768e;
+    color: #1a1b26;
+}
+
+#battery {
+    color: #9ece6a;
+}
+
+#battery.charging,
+#battery.plugged {
+    background-color: #00ff99;
+    color: #1a1b26;
+}
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #1a1b26;
+    }
+}
+
+#battery.critical:not(.charging) {
+    background-color: #f7768e;
+    color: #1a1b26;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: steps(12);
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#tray {
+    margin-right: 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background-color: #f7768e;
+}
